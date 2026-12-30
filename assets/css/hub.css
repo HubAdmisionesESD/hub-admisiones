@@ -196,9 +196,9 @@ a.je-close{text-decoration:none}
 
 /* ── Siluetas geométricas (página JE) ── */
 .shape{width:100%;height:100%;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:#2E1F7A;text-decoration:none;transition:transform .28s cubic-bezier(0.34,1.56,0.64,1)}
-.shape .sh{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 0 10px rgba(139,92,246,0.45));transition:filter .2s ease}
+.shape .sh{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 0 10px var(--glow,rgba(139,92,246,0.45)));transition:filter .2s ease}
 .shape:hover{transform:scale(1.12)}
-.shape:hover .sh{filter:drop-shadow(0 0 22px rgba(139,92,246,0.85))}
+.shape:hover .sh{filter:drop-shadow(0 0 22px var(--glow-h,rgba(139,92,246,0.85)))}
 .shape:focus-visible{outline:3px solid #6D28D9;outline-offset:6px;border-radius:12px}
 .shape>span{position:relative;z-index:1}
 .sh-name{font-weight:700;font-size:20px;letter-spacing:-0.01em}
@@ -208,7 +208,7 @@ body[data-funnel="0"] .stage{--res:130px}
 .shape-wrap{display:flex;flex-direction:column;align-items:center;gap:10px;text-decoration:none}
 .shape-wrap .beat{width:100%}
 .shape-wrap:hover .shape{transform:scale(1.12)}
-.shape-wrap:hover .sh{filter:drop-shadow(0 0 22px rgba(139,92,246,0.85))}
+.shape-wrap:hover .sh{filter:drop-shadow(0 0 22px var(--glow-h,rgba(139,92,246,0.85)))}
 .shape-wrap:focus-visible{outline:3px solid #6D28D9;outline-offset:6px;border-radius:12px}
 .shape-wrap .shape{transform-origin:center}
 .shape-wrap .num{font-size:40px}
@@ -351,3 +351,45 @@ body[data-gatos*="ia"] .foot{width:max-content;max-width:none;margin-left:47.5vw
 .gato-ia-box.on{opacity:1;visibility:visible;transition:opacity .4s ease}
 .gato-ia-box.on .gato-ia-btn .gato{animation:parpadeo-bocadillo 1.6s ease-in-out infinite}
 @media (prefers-reduced-motion:reduce){.gato-ia-box.on .gato-ia-btn .gato{animation:none}}
+
+/* ── Burbujas JE editables ── */
+.je-item{position:relative}
+.je-edit{position:absolute;top:-6px;right:-4px;z-index:3;width:26px;height:26px;border-radius:50%;border:1px solid #C4B5FD;background:#fff;color:#6D28D9;display:flex;align-items:center;justify-content:center;cursor:pointer;opacity:.55;transition:opacity .15s,background .15s}
+.je-item:hover .je-edit,.je-edit:focus-visible{opacity:1}
+.je-edit:hover{background:#EDE9FE}
+button.je-add{background:none;border:none;padding:0;font:inherit;cursor:pointer;width:100%;color:#6D28D9}
+.je-add .shape{color:#6D28D9}
+.je-plus{font-size:44px;font-weight:300;line-height:1;color:#8B5CF6}
+.je-add-t{font-size:13px;font-weight:600;color:#6D28D9}
+.je-add:hover .sh{filter:drop-shadow(0 0 18px rgba(139,92,246,.7))}
+.be-overlay{position:fixed;inset:0;z-index:950;background:rgba(46,31,122,.45);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;padding:1rem}
+.be-modal{background:#fff;color:#2E1F7A;border:1px solid #C4B5FD;border-radius:16px;width:min(560px,96vw);max-height:94vh;overflow:auto;box-sizing:border-box;padding:20px 22px;box-shadow:0 24px 70px rgba(91,33,182,.35);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif}
+.be-modal h3{margin:0 0 14px;font-size:15px;font-weight:700}
+.be-body{display:flex;gap:20px;flex-wrap:wrap}
+.be-prev{flex:0 0 150px;display:flex;align-items:center;justify-content:center}
+.be-prev-box{width:140px;height:140px}
+.be-prev-box .shape{width:100%;height:100%;position:relative;display:flex;align-items:center;justify-content:center}
+.be-prev-box .sh{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 0 10px var(--glow,rgba(139,92,246,.45)))}
+.be-prev-box .sh-name{position:relative;z-index:1;font-weight:700;font-size:18px}
+.be-form{flex:1 1 220px;min-width:0}
+.be-l{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#6D28D9;margin:12px 0 6px}
+.be-form .be-l:first-child{margin-top:0}
+.be-in{width:100%;box-sizing:border-box;border:1px solid #C4B5FD;border-radius:8px;padding:8px 10px;font-size:14px;font-family:inherit;color:#2E1F7A;outline:none}
+.be-in:focus{border-color:#8B5CF6;box-shadow:0 0 0 3px rgba(139,92,246,.2)}
+.be-formas,.be-colores{display:flex;flex-wrap:wrap;gap:6px}
+.be-forma{width:38px;height:38px;padding:5px;border-radius:8px;border:1px solid #DDD6FE;background:#fff;color:#8B5CF6;cursor:pointer}
+.be-forma svg{width:100%;height:100%;display:block}
+.be-forma:hover{background:#F5F3FF}
+.be-forma.on{border-color:#6D28D9;background:#EDE9FE;color:#6D28D9}
+.be-color{width:28px;height:28px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px #C4B5FD;cursor:pointer;padding:0;position:relative}
+.be-color.on{box-shadow:0 0 0 2px #6D28D9}
+.be-custom{display:flex;align-items:center;justify-content:center;background:#fff;color:#6D28D9;font-weight:700;overflow:hidden}
+.be-custom input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+.be-err{color:#B91C1C;font-size:12px;font-weight:600;margin-top:10px}
+.be-btns{display:flex;gap:8px;align-items:center;margin-top:16px}
+.be-sp{flex:1}
+.be-btn{padding:8px 16px;border-radius:8px;font-size:12px;font-weight:700;border:none;cursor:pointer;font-family:inherit}
+.be-btn.cancel{background:#EDE9FE;color:#4C1D95}
+.be-btn.ok{background:#FB923C;color:#2a1305}
+.be-btn.del{background:#FEE2E2;color:#B91C1C}
+.be-btn[hidden]{display:none}
