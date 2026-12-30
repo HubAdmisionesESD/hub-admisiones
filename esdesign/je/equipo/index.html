@@ -1,1 +1,44 @@
-
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Equipo · JE · Hub de Admisiones</title>
+<link rel="stylesheet" href="../../../assets/css/hub.css?v=21">
+</head>
+<body data-root="../../../" data-sub="JE · ESDesign" data-back="../index.html" data-funnel="0">
+<main id="page">
+<div class="je-overlay">
+<div class="je-modal cream" role="dialog" aria-modal="true" aria-label="Equipo">
+<div class="je-head">
+<div style="display: flex; align-items: center; gap: 12px">
+<a class="back-btn" style="margin-left: 0" href="../index.html" aria-label="Volver a jefes de equipo">
+<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+Jefes
+</a>
+<h2 id="eqNombre">Equipo</h2>
+</div>
+<a class="je-close" href="../../index.html" aria-label="Cerrar y volver a ESDesign">✕</a>
+</div>
+<p style="margin:8px 0 0;font-size:14px;line-height:1.55;color:#5a7a9a;text-align:center">Este equipo es nuevo y todavía no tiene herramientas asignadas<br>(Organízate, Comisiones y Vacaciones).</p>
+</div>
+</div>
+</main>
+<script src="../../../assets/js/config.js?v=21"></script>
+<script src="../../../assets/js/hub.js?v=21"></script>
+<script src="../../../assets/js/burbujas.js?v=21"></script>
+<script>
+(function () {
+  var id = new URLSearchParams(location.search).get('id');
+  function pon(lista) {
+    var it = (lista || []).filter(function (x) { return x.id === id; })[0];
+    if (!it) return;
+    document.getElementById('eqNombre').textContent = it.nombre;
+    document.title = it.nombre + ' · JE · Hub de Admisiones';
+  }
+  pon(window.HubBurbujas.lista());
+  window.HubBurbujas.load(pon);
+})();
+</script>
+</body>
+</html>
